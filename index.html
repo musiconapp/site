@@ -10,8 +10,15 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="description" content="Plays the MP3s in your Dropbox, in the folders you already made." />
         <title>MusicOn - Play your music</title>
+        <!-- Added to the Dock or the Home Screen from here, it is the app, as from /my/: its name, its
+             status bar, and /my/ as it opens. iOS keeps the status bar the app had when it was added. -->
+        <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="MusicOn" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       <link rel="stylesheet" crossorigin href="/assets/site-BhBI43V8.css">
     </head>
     <body>
