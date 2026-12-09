@@ -1,0 +1,1 @@
+import{s as o}from"./analytics-StHfX4kI.js";import{b as t,v as a}from"./router-xjb61dQ3.js";/* empty css             */setTimeout(()=>location.replace(`/my/${t(a)}${location.search}`),0);o().pageView();
