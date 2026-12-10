@@ -3,4 +3,10 @@
     <url>
         <loc>https://musicon.app/</loc>
     </url>
+    <url>
+        <loc>https://musicon.app/privacy/</loc>
+    </url>
+    <url>
+        <loc>https://musicon.app/terms/</loc>
+    </url>
 </urlset>
