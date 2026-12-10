@@ -2,7 +2,7 @@
     "id": "/",
     "name": "MusicOn",
     "short_name": "MusicOn",
-    "description": "Plays your MP3s from Dropbox, radio stations and YouTube videos, with playlists across all three, synced between your devices.",
+    "description": "Plays your MP3s from Dropbox, radio stations and YouTube videos, with playlists and favorites, synced between your devices.",
     "start_url": "/my/",
     "scope": "/",
     "display": "standalone",
