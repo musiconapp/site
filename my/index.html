@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+    <head>
+      <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; https://www.youtube.com; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob: https:; media-src &#39;self&#39; blob: https:; connect-src &#39;self&#39; https: data:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; worker-src &#39;self&#39; blob:; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+
+        <meta charset="UTF-8" />
+        <meta name="theme-color" content="#171a1f" data-dark="#171a1f" data-light="#f5f8fb" />
+        <script src="/js/theme-init.js"></script>
+        <!-- Other sites (radio stations, Dropbox) are not told which page asked: some stations refuse a stream asked for from a localhost page. -->
+        <meta name="referrer" content="same-origin">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+        <meta name="description" content="Plays the MP3s in your Dropbox, in the folders you already made." />
+        <!-- The landing at / is the page to find; the app's own page stays out of search results. -->
+        <meta name="robots" content="noindex" />
+        <title>MusicOn - Play your music</title>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="MusicOn" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+      <script type="module" crossorigin src="/assets/app-56_HjZkC.js"></script>
+      <link rel="modulepreload" crossorigin href="/assets/analytics-BRDESLlh.js">
+      <link rel="stylesheet" crossorigin href="/assets/app-C3RmwrUb.css">
+    </head>
+    <body>
+        <ms-app></ms-app>
+    </body>
+</html>

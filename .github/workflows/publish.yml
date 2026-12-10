@@ -1,0 +1,47 @@
+# The workflow of musiconapp/site, which publishes musicon.app (apps/music/docs/music-deploy.md › Deploy). It is
+# not a workflow of this repository: this repository's deploy puts it on site's build branch with each build, since
+# a push runs the workflow of the commit it pushes, and a private repository's workflow can't wait on an
+# environment's reviewers on GitHub Free, while a public one's can.
+#
+# Each push to build waits for your approval of the production environment, then publishes that build to gh-pages,
+# the Pages site of musicon.app. keep_files leaves the files of earlier builds in place, so an app page open from
+# before a deploy still finds the hashed files it loads later.
+name: Publish to musicon.app
+
+on:
+  push:
+    branches: [build]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish to musicon.app
+    runs-on: ubuntu-24.04
+    environment:
+      name: production
+      url: https://musicon.app/
+    # A newer build replaces one still waiting for approval, so the build you approve is the one pre.musicon.app has
+    concurrency:
+      group: production
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: build
+
+      - name: Leave out git's files and this workflow
+        run: rm -rf build/.git build/.github
+
+      # enable_jekyll is false by default, which writes the .nojekyll that keeps Jekyll off the site
+      - name: Push to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: build
+          keep_files: true
+          enable_jekyll: false
+          cname: musicon.app
+          full_commit_message: ${{ github.event.head_commit.message }}
