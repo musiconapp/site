@@ -3,11 +3,11 @@
 # a push runs the workflow of the commit it pushes, and a private repository's workflow can't wait on an
 # environment's reviewers on GitHub Free, while a public one's can.
 #
-# Each push to build waits for your approval of the production environment, then publishes that build to gh-pages,
-# the Pages site of musicon.app. keep_files leaves the files of earlier builds in place, so an app page open from
-# before a deploy still finds the hashed files it loads later. Then the check, which comes on build beside this
-# workflow, waits for Pages' deploy and has Pages deploy again when musicon.app serves a file wrong
-# (music-deploy.md › Checking musicon.app).
+# Each push to build waits for your approval of the production environment, then replaces gh-pages, the Pages site
+# of musicon.app, with that build and the hashed files of the build it replaces, which a page cached for Pages' 10
+# minutes still loads, and nothing older (music-deploy.md › What a deploy keeps). Then the check, which comes on
+# build beside this workflow with the script that keeps those files, waits for Pages' deploy and has Pages deploy
+# again when musicon.app serves a file wrong (music-deploy.md › Checking musicon.app).
 name: Publish to musicon.app
 
 on:
@@ -35,17 +35,33 @@ jobs:
         with:
           path: build
 
-      - name: Leave out git's files, this workflow and its check
-        run: rm -rf build/.git build/.github
+      # musicon.app's live files
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: live
 
-      # enable_jekyll is false by default, which writes the .nojekyll that keeps Jekyll off the site
+      - name: Take the script out, and leave out git's files, this workflow and its check
+        run: |
+          mv build/.github/keep-live-build.mjs "$RUNNER_TEMP/keep-live-build.mjs"
+          rm -rf build/.git build/.github
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Keep the live build's hashed files
+        run: node "$RUNNER_TEMP/keep-live-build.mjs" live build
+
+      # force_orphan makes gh-pages one commit holding this build and the files kept, and nothing older. enable_jekyll
+      # is false by default, which writes the .nojekyll that keeps Jekyll off the site.
       - name: Push to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: build
-          keep_files: true
+          force_orphan: true
           enable_jekyll: false
           cname: musicon.app
           full_commit_message: ${{ github.event.head_commit.message }}
